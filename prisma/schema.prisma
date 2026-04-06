@@ -1,0 +1,32 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  user
+  admin
+}
+
+model User {
+  id String @id @default(cuid())
+  name String @unique
+  passwordHash String
+  createdAt DateTime @default(now())
+  role Role @default(user)
+  tasks Task[]
+}
+
+model Task {
+  id String @id @default(cuid())
+  userId String
+  title String
+  description String
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id])
+}
